@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ML vs. Mechanistic Models — Asset Pricing Poster</title>
+
+<!-- KaTeX -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+
+<!-- Plotly -->
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css?v=5">
+<style>
+/* Layout overrides — inline to bypass server cache */
+#poster {
+  gap: 10px !important;
+  overflow: hidden !important;
+}
+#row1 {
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+#row2 {
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+#oos-chart {
+  height: 168px !important;
+  max-height: 168px !important;
+  flex-shrink: 0 !important;
+  flex-grow: 0 !important;
+  overflow: hidden !important;
+}
+.panel {
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+.recovery-item { padding: 3px 0 !important; }
+#model-space-chart { height: 120px !important; max-height: 120px !important; flex-shrink: 0 !important; overflow: hidden !important; }
+.progress-grid { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; }
+.pg-row { display: flex; align-items: center; gap: 6px; }
+.pg-label { font-size: 9.5px; color: var(--text); width: 92px; flex-shrink: 0; }
+.pg-bar { flex: 1; height: 6px; background: #1e2a38; border-radius: 3px; overflow: hidden; }
+.pg-fill { height: 100%; border-radius: 3px; }
+.pg-pct { font-size: 9px; font-weight: 700; width: 30px; text-align: right; flex-shrink: 0; }
+#header {
+  margin-bottom: 0 !important;
+}
+</style>
+</head>
+<body>
+
+<div id="poster">
+
+  <!-- ══════════════════════════════════════════════════════
+       HEADER
+  ══════════════════════════════════════════════════════════ -->
+  <div id="header">
+    <div class="header-left">
+      <div class="poster-title">
+        From Mechanistic Models to Machine Learning:
+        Prediction, Interpretability, and Economic Understanding in Empirical Asset Pricing
+      </div>
+      <div class="poster-meta">
+        Writing for Science and Technology · Chenoweth, Spring 2026
+        <span class="badge">SLR</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div><strong style="color:#e6edf3">Research Question</strong></div>
+      <div style="max-width:420px;text-align:left;color:#8b949e;font-size:11.5px;margin-top:4px;line-height:1.5;">
+        After ML achieved predictive success in empirical asset pricing,
+        how is the field recovering <em>interpretability</em>,
+        <em>uncertainty quantification</em>, <em>robustness</em>,
+        and <em>economic structure</em>?
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       ROW 1
+  ══════════════════════════════════════════════════════════ -->
+  <div id="row1">
+
+    <!-- (1) Methods -->
+    <div class="panel" id="methods">
+      <div class="panel-accent-bar bar-blue"></div>
+      <div class="panel-label">§0 — Methods</div>
+      <h2>Search Strategy</h2>
+
+      <div class="funnel-step">
+        <div class="funnel-icon fi-1">1</div>
+        <div class="funnel-text">
+          <strong>Seed</strong>
+          <span>Gu, Kelly &amp; Xiu (2020) — most comprehensive ML vs. theory benchmark</span>
+        </div>
+      </div>
+      <div class="funnel-arrow">↓</div>
+      <div class="funnel-step">
+        <div class="funnel-icon fi-2">2</div>
+        <div class="funnel-text">
+          <strong>Citation trace</strong>
+          <span>Backward + forward via Google Scholar, SSRN, NBER</span>
+        </div>
+      </div>
+      <div class="funnel-arrow">↓</div>
+      <div class="funnel-step">
+        <div class="funnel-icon fi-3">3</div>
+        <div class="funnel-text">
+          <strong>Keyword search</strong>
+          <span>"ML asset pricing" · "return prediction interpretability"</span>
+        </div>
+      </div>
+      <div class="funnel-arrow">↓</div>
+      <div class="funnel-step">
+        <div class="funnel-icon fi-4">4</div>
+        <div class="funnel-text">
+          <strong>Classification</strong>
+          <span>Foundational · Core · Supporting · Background</span>
+        </div>
+      </div>
+
+      <div class="criteria-box">
+        <strong>Inclusion: </strong>return prediction or interpretation via ML or theory-driven models, 2019–2025<br>
+        <strong>Exclusion: </strong>macro forecasting only, non-equity without connection to core question
+      </div>
+    </div>
+
+    <!-- (2) Traditional Models -->
+    <div class="panel" id="traditional">
+      <div class="panel-accent-bar bar-green"></div>
+      <div class="panel-label">§2 — Traditional Theory-Driven Models</div>
+      <h2>The function is specified <em>before</em> data</h2>
+
+      <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
+        <span class="model-tag">CAPM</span>
+        <span class="model-tag green">Factor Models</span>
+        <span class="model-tag red">Black–Scholes</span>
+      </div>
+
+      <div class="eq-block">
+        <div>$\underbrace{E[R_i] - R_f}_{\text{excess return}} = \underbrace{\beta_i}_{\text{mkt exposure}}\underbrace{(E[R_m] - R_f)}_{\text{market premium}}$</div>
+        <div class="eq-label">CAPM — linear in one risk factor</div>
+      </div>
+
+      <div class="eq-block">
+        <div>$R_i - R_f = \alpha_i + \boldsymbol{\beta}_i^\top \mathbf{F} + \epsilon_i$</div>
+        <div class="eq-label">Factor model — linear in $k$ chosen factors</div>
+      </div>
+
+      <div class="eq-block">
+        <div>$\dfrac{\partial V}{\partial t} + \tfrac{1}{2}\sigma^2 S^2 \dfrac{\partial^2 V}{\partial S^2} + rS\dfrac{\partial V}{\partial S} - rV = 0$</div>
+        <div class="eq-label">Black–Scholes PDE — form dictated by no-arbitrage + GBM</div>
+      </div>
+
+      <div style="font-size:11px;margin-bottom:4px;">
+        Greeks: $\;\Delta = \partial V/\partial S, \quad \Gamma = \partial^2 V/\partial S^2, \quad \Theta = \partial V/\partial t$
+      </div>
+
+      <div class="tradeoff-box">
+        <strong style="color:#d29922">Bias–variance view:</strong> Theory pins the functional form → low variance, but high structural bias when markets are nonlinear, fat-tailed, or regime-switching.
+      </div>
+    </div>
+
+    <!-- (3) ML Models + 3D chart -->
+    <div class="panel" id="ml-models">
+      <div class="panel-accent-bar bar-red"></div>
+      <div class="panel-label">§3 — Machine Learning Approaches</div>
+      <h2>The function is <em>estimated</em> from data</h2>
+
+      <div class="eq-block" style="margin-bottom:6px;">
+        $\hat{r}_{i,t+1} = \hat{g}(z_{i,t})$
+        <div class="eq-label">$z_{i,t}\in\mathbb{R}^n$ firm chars · $\hat{g}$ flexible, learned by minimizing loss</div>
+      </div>
+
+      <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">
+        Methods: penalized reg (Enet/GLM) · PCR/PLS · GBRT · Random Forests · Neural Networks (NN1–NN5)<br>
+        <span class="cite">Gu, Kelly &amp; Xiu (2020); Bagnara (2024); Kelly &amp; Xiu (2023)</span>
+      </div>
+
+      <div style="font-size:11px;font-weight:600;color:var(--muted);margin-bottom:2px;">OOS R² by model class</div>
+      <div id="oos-chart"></div>
+
+      <div style="font-size:10px;color:var(--muted);margin-top:4px;">
+        OOS R² values representative of Gu et al. (2020, Table 3) · monthly cross-section of U.S. equities
+      </div>
+    </div>
+
+    <!-- (4) Key Finding -->
+    <div class="panel" id="key-finding">
+      <div class="panel-accent-bar bar-gold"></div>
+      <div class="panel-label">§4 — Central Finding</div>
+      <h2>Prediction improved. Understanding did not keep pace.</h2>
+
+      <div class="inequality-display">
+        <span class="lhs">Prediction Accuracy</span>
+        <span class="neq"><span class="neq-inner"><span class="slash"></span></span></span>
+        <span class="rhs">Economic Understanding</span>
+      </div>
+
+      <ul class="bullet-list" style="margin:6px 0;">
+        <li>ML forecasts returns better — confirmed across US equities, Korean market, options, and volatility <span class="cite">(Gu et al.; Park et al. 2025; Bali et al. 2023; Christensen et al. 2023)</span></li>
+        <li>"Simple" models (p &lt; n) <em>systematically understate</em> predictability vs. complex models (p &gt; n) <span class="cite">(Kelly, Malamud &amp; Zhou 2024)</span></li>
+        <li>Accurate forecasts do not reveal <em>why</em>: risk compensation? mispricing? liquidity? data-mining?</li>
+        <li>Pipeline choices (group-specific training, relative vs. absolute returns) shift measured performance as much as model class <span class="cite">(Howard 2024)</span></li>
+      </ul>
+
+      <div style="padding:8px 10px;border-radius:5px;background:#0d1a10;border-left:3px solid var(--accent3);font-size:11px;">
+        <strong style="color:var(--accent3)">Bias–variance reframe:</strong>
+        The problem is not uncontrolled overfitting — it is that we lack tools to distinguish <em>which forms of complexity</em> are economically meaningful.
+      </div>
+
+      <div id="model-space-chart" style="height:120px;margin-top:4px;flex-shrink:0;"></div>
+      <div style="font-size:9px;color:var(--muted);text-align:center;margin-top:1px;">
+        Conceptual model space — prediction performance vs. economic interpretability
+      </div>
+    </div>
+
+  </div><!-- /row1 -->
+
+  <!-- ══════════════════════════════════════════════════════
+       ROW 2
+  ══════════════════════════════════════════════════════════ -->
+  <div id="row2">
+
+    <!-- (5) Limitations -->
+    <div class="panel" id="limitations">
+      <div class="panel-accent-bar bar-red"></div>
+      <div class="panel-label">§5 — Three Obstacles Between Prediction and Knowledge</div>
+      <h2>What accurate forecasts still don't give us</h2>
+
+      <div class="obstacle">
+        <div class="ob-icon ob-1">🔍</div>
+        <div class="ob-body">
+          <strong>Interpretability</strong>
+          <span>Neural nets and boosted trees predict across hundreds of variables but rarely explain <em>why</em>. A mechanistic model states the relationship; a NN may predict better while explaining nothing.
+          <br><span class="cite">Bagnara (2024) · Giglio, Kelly &amp; Xiu (2022)</span></span>
+        </div>
+      </div>
+
+      <div class="obstacle">
+        <div class="ob-icon ob-2">⚠️</div>
+        <div class="ob-body">
+          <strong>Robustness &amp; Implementation</strong>
+          <span>ML alpha concentrates in microcaps and distressed firms; deteriorates net of realistic trading costs. One-month-horizon strategies that look strong gross of costs approach <em>zero alpha</em> after costs post-2004.
+          <br><span class="cite">Avramov et al. (2023) · Blitz et al. (2023a, 2023b)</span></span>
+        </div>
+      </div>
+
+      <div class="obstacle">
+        <div class="ob-icon ob-3">📊</div>
+        <div class="ob-body">
+          <strong>Uncertainty Quantification</strong>
+          <span>A scalar return forecast hides model confidence. Without intervals, position sizing and risk management lack a key degree of freedom. This matters especially for neural-network predictions with no natural uncertainty estimate.
+          <br><span class="cite">Liao, Ma, Neuhierl &amp; Schilling (2025)</span></span>
+        </div>
+      </div>
+
+      <div style="margin-top:auto;padding:8px 10px;border-radius:5px;border:1px solid var(--border);background:#0d1117;font-size:10.5px;color:var(--muted);">
+        A forecast must survive the path from signal → portfolio construction → net realized return before it constitutes <em>useful knowledge</em>.
+      </div>
+    </div>
+
+    <!-- (6) Recovery -->
+    <div class="panel" id="recovery">
+      <div class="panel-accent-bar bar-purple"></div>
+      <div class="panel-label">§5–6 — Recovering Economic Structure</div>
+      <h2>The field is moving toward <em>hybridity</em>, not replacement</h2>
+
+      <div class="spectrum-bar">
+        <span class="ml-end">◀ Pure ML<br><small style="font-weight:400;font-size:9.5px;">flexible, black-box</small></span>
+        <span class="hy-mid">⬥ Hybrid<br><small style="font-weight:400;font-size:9.5px;">target zone</small></span>
+        <span class="th-end">Pure Theory ▶<br><small style="font-weight:400;font-size:9.5px;">interpretable, rigid</small></span>
+      </div>
+
+      <div class="recovery-item">
+        <div class="ri-dot" style="background:var(--accent);"></div>
+        <div class="ri-body"><strong>Factor-ML integration</strong> — ML estimates factors &amp; SDFs within a structure that preserves economic organization. <em class="ri-cite">Giglio, Kelly &amp; Xiu (2022) · Shi (2025)</em></div>
+      </div>
+      <div class="recovery-item">
+        <div class="ri-dot" style="background:var(--accent3);"></div>
+        <div class="ri-body"><strong>Economic restrictions as regularization</strong> — no-arbitrage constraints in the ML objective reduce black-box predictions. <em class="ri-cite">Avramov et al. (2023)</em></div>
+      </div>
+      <div class="recovery-item">
+        <div class="ri-dot" style="background:var(--gold);"></div>
+        <div class="ri-body"><strong>Uncertainty-averse investment</strong> — confidence intervals around NN predictions embedded in portfolio optimization. <em class="ri-cite">Liao et al. (2025)</em></div>
+      </div>
+      <div class="recovery-item">
+        <div class="ri-dot" style="background:var(--accent2);"></div>
+        <div class="ri-body"><strong>Mechanism attribution</strong> — ML option-return predictability traced to informational frictions and mispricing. <em class="ri-cite">Bali et al. (2023)</em></div>
+      </div>
+      <div class="recovery-item">
+        <div class="ri-dot" style="background:#bc8cff;"></div>
+        <div class="ri-body"><strong>Longer horizons + portfolio construction</strong> — net alpha recovers with careful construction; framing changes measured ML value. <em class="ri-cite">Blitz et al. (2023)</em></div>
+      </div>
+
+      <div class="progress-grid">
+        <div class="pg-row"><span class="pg-label">Interpretability</span><div class="pg-bar"><div class="pg-fill" style="width:52%;background:var(--accent)"></div></div><span class="pg-pct" style="color:var(--accent)">52%</span></div>
+        <div class="pg-row"><span class="pg-label">Robustness</span><div class="pg-bar"><div class="pg-fill" style="width:44%;background:var(--gold)"></div></div><span class="pg-pct" style="color:var(--gold)">44%</span></div>
+        <div class="pg-row"><span class="pg-label">Uncertainty</span><div class="pg-bar"><div class="pg-fill" style="width:38%;background:var(--accent2)"></div></div><span class="pg-pct" style="color:var(--accent2)">38%</span></div>
+        <div class="pg-row"><span class="pg-label">Econ. Structure</span><div class="pg-bar"><div class="pg-fill" style="width:61%;background:var(--accent3)"></div></div><span class="pg-pct" style="color:var(--accent3)">61%</span></div>
+        <div class="pg-row"><span class="pg-label">Mechanism</span><div class="pg-bar"><div class="pg-fill" style="width:35%;background:#bc8cff"></div></div><span class="pg-pct" style="color:#bc8cff">35%</span></div>
+      </div>
+      <div style="font-size:9px;color:var(--muted);margin-top:2px;">Gap closed toward full economic structure recovery (author estimates)</div>
+    </div>
+
+    <!-- (7) Takeaway -->
+    <div class="panel" id="takeaway">
+      <div class="panel-accent-bar bar-multi"></div>
+      <div class="panel-label">§6 — Discussion &amp; Implications</div>
+      <h2>"Does ML improve asset pricing?" is no longer the right question</h2>
+
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);">
+        The sharper question: <strong style="color:var(--text)">What <em>kind</em> of knowledge does ML contribute?</strong>
+        Prediction and economic understanding are distinct objectives — but not fully separable.
+      </div>
+
+      <div class="audience-block aud-fin">
+        <strong>Financial economists</strong>
+        <p>ML sharpens <em>measurement</em> of risk premia. Theoretical basis remains necessary to interpret <em>why</em> those premia exist. Prediction and mechanism are complements, not substitutes.</p>
+      </div>
+
+      <div class="audience-block aud-ml">
+        <strong>ML &amp; statistics</strong>
+        <p>Asset pricing is a demanding test case: data is noisy, adaptive, low-SNR, and stochastic. Model evaluation, uncertainty, and causal inference are unusually hard here.</p>
+      </div>
+
+      <div class="audience-block aud-prac">
+        <strong>Practitioners (quants)</strong>
+        <p>Gross alpha ≠ net alpha. Binding question: do predictive gains survive transaction costs and portfolio constraints to become <em>realized</em> returns?</p>
+      </div>
+
+      <div class="audience-block aud-sci">
+        <strong>Adjacent sciences</strong>
+        <p>Prediction vs. mechanism tradeoff is universal — medicine, climate, biology, policy. Asset pricing is a useful case study because the predictive objective is unusually clear while the system is noisy and adaptive.</p>
+      </div>
+
+      <div class="references-mini">
+        <p><strong style="color:var(--text)">Key sources:</strong>
+          Gu, Kelly &amp; Xiu (2020) · Kelly, Malamud &amp; Zhou (2024) · Bagnara (2024) ·
+          Giglio, Kelly &amp; Xiu (2022) · Shi (2025) · Liao et al. (2025) ·
+          Avramov et al. (2023) · Blitz et al. (2023a,b) ·
+          Bali et al. (2023) · Howard (2024) · Park et al. (2025)
+        </p>
+      </div>
+    </div>
+
+  </div><!-- /row2 -->
+
+</div><!-- /poster -->
+
+<script src="charts.js?v=3"></script>
+</body>
+</html>

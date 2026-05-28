@@ -1,0 +1,485 @@
+/* ── Reset & root ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0d1117;
+  --surface:   #161b22;
+  --border:    #30363d;
+  --accent:    #58a6ff;
+  --accent2:   #f78166;
+  --accent3:   #3fb950;
+  --text:      #e6edf3;
+  --muted:     #8b949e;
+  --heading:   #ffffff;
+  --gold:      #d29922;
+
+  --r:  8px;
+  --gap: 10px;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+body {
+  padding: 12px;
+}
+
+/* ── Outer grid ───────────────────────────────────────────── */
+#poster {
+  width: 1920px;
+  height: 1080px;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  grid-template-rows: 110px 1fr 1fr;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+  padding: var(--gap);
+  overflow: hidden;
+  transform: translate(-50%, -50%) scale(clamp(0.35, min(calc((100vw - 24px) / 1920px), calc((100vh - 24px) / 1080px)), 1));
+  transform-origin: center center;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+#header {
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #1a2332 0%, #0d1117 60%, #1a1a2e 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 0 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+#header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+}
+
+.header-left { flex: 1; }
+
+.poster-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--heading);
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+}
+
+.poster-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.header-right {
+  text-align: right;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--accent);
+  color: #000;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  margin-left: 6px;
+}
+
+/* ── Row 1 (4 columns) ────────────────────────────────────── */
+#row1 {
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: 200px 1fr 1fr 1fr;
+  gap: var(--gap);
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ── Row 2 (3 columns) ────────────────────────────────────── */
+#row2 {
+  grid-row: 3;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: var(--gap);
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ── Panel base ───────────────────────────────────────────── */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 12px 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-height: 0;
+}
+
+.panel-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.panel h2 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--heading);
+  margin-bottom: 8px;
+  line-height: 1.25;
+}
+
+.panel-accent-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+}
+
+.bar-blue   { background: var(--accent); }
+.bar-red    { background: var(--accent2); }
+.bar-green  { background: var(--accent3); }
+.bar-gold   { background: var(--gold); }
+.bar-purple { background: #bc8cff; }
+.bar-multi  { background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3)); }
+
+/* ── Methods panel (narrow) ───────────────────────────────── */
+#methods {
+  font-size: 11.5px;
+}
+
+.funnel-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.funnel-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.fi-1 { background: var(--accent); color: #000; }
+.fi-2 { background: var(--accent2); color: #000; }
+.fi-3 { background: var(--accent3); color: #000; }
+.fi-4 { background: var(--gold); color: #000; }
+
+.funnel-text strong { color: var(--heading); font-size: 11.5px; display: block; }
+.funnel-text span   { color: var(--muted); font-size: 10.5px; }
+
+.funnel-arrow {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  margin: -4px 0 6px 0;
+  padding-left: 11px;
+}
+
+.criteria-box {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 7px 9px;
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.criteria-box strong { color: var(--text); }
+
+/* ── KaTeX equation blocks ────────────────────────────────── */
+.eq-block {
+  background: #0d1117;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 7px 10px;
+  margin: 6px 0;
+  font-size: 12.5px;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.eq-label {
+  font-size: 9.5px;
+  color: var(--muted);
+  text-align: right;
+  margin-top: 2px;
+}
+
+/* ── Traditional models panel ─────────────────────────────── */
+#traditional { font-size: 11.5px; }
+
+.model-tag {
+  display: inline-block;
+  background: #1f2d3d;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin: 3px 3px 3px 0;
+}
+
+.model-tag.red { border-color: var(--accent2); color: var(--accent2); background: #2d1f1f; }
+.model-tag.green { border-color: var(--accent3); color: var(--accent3); background: #1a2d1a; }
+
+.tradeoff-box {
+  margin-top: auto;
+  padding: 7px 10px;
+  border-radius: 5px;
+  border-left: 3px solid var(--gold);
+  background: #1a1a0d;
+  font-size: 11px;
+  color: var(--text);
+}
+
+/* ── ML Models panel ──────────────────────────────────────── */
+#ml-models { font-size: 11.5px; }
+
+#oos-chart {
+  height: 170px !important;
+  max-height: 170px !important;
+  flex-shrink: 0 !important;
+  overflow: hidden;
+}
+
+/* ── Key Finding panel ────────────────────────────────────── */
+#key-finding {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.inequality-display {
+  text-align: center;
+  padding: 12px 8px;
+  background: linear-gradient(135deg, #1a0d0d, #0d1117);
+  border-radius: 6px;
+  border: 1px solid var(--accent2);
+  margin: 4px 0;
+}
+
+.inequality-display .lhs {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent3);
+  display: block;
+}
+
+.inequality-display .neq {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 6px 0;
+  height: 36px;
+}
+
+/* CSS-drawn ≠ symbol: two horizontal bars + diagonal slash */
+.neq-inner {
+  position: relative;
+  width: 40px;
+  height: 30px;
+}
+.neq-inner::before,
+.neq-inner::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  height: 3px;
+  background: var(--accent2);
+  border-radius: 2px;
+}
+.neq-inner::before { top: 7px; }
+.neq-inner::after  { top: 20px; }
+.neq-inner .slash {
+  position: absolute;
+  width: 3px;
+  height: 34px;
+  background: var(--accent2);
+  border-radius: 2px;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-20deg);
+}
+
+.inequality-display .rhs {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  display: block;
+}
+
+.bullet-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.bullet-list li {
+  padding: 4px 0 4px 14px;
+  position: relative;
+  font-size: 11.5px;
+  border-bottom: 1px solid #1a2030;
+}
+
+.bullet-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.bullet-list li:last-child { border-bottom: none; }
+
+.cite {
+  font-size: 10px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ── Limitations panel ────────────────────────────────────── */
+#limitations { font-size: 11.5px; }
+
+.obstacle {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.obstacle:last-child { border-bottom: none; }
+
+.ob-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.ob-1 { background: #1f2d3d; }
+.ob-2 { background: #2d1f1f; }
+.ob-3 { background: #1a1a2e; }
+
+.ob-body strong { display: block; color: var(--heading); font-size: 12px; margin-bottom: 2px; }
+.ob-body span { color: var(--muted); font-size: 11px; }
+
+/* ── Recovery panel ───────────────────────────────────────── */
+#recovery { font-size: 11.5px; }
+
+.spectrum-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #1f2d3d 0%, #1a1a2e 50%, #1a2d1a 100%);
+  border: 1px solid var(--border);
+  margin: 8px 0;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.spectrum-bar .ml-end   { color: var(--accent2); }
+.spectrum-bar .hy-mid   { color: var(--gold); }
+.spectrum-bar .th-end   { color: var(--accent3); }
+
+.recovery-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+}
+
+.recovery-item:last-child { border-bottom: none; }
+
+.ri-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.ri-body strong { color: var(--heading); }
+.ri-body .ri-cite { color: var(--muted); font-size: 10px; }
+
+#recovery-chart {
+  flex: 1;
+  min-height: 0;
+  margin-top: 6px;
+}
+
+/* ── Takeaway panel ───────────────────────────────────────── */
+#takeaway { font-size: 11.5px; }
+
+.audience-block {
+  padding: 7px 10px;
+  border-radius: 5px;
+  border-left: 3px solid;
+  margin-bottom: 7px;
+}
+
+.aud-fin    { border-color: var(--accent);  background: #0d1a2d; }
+.aud-ml     { border-color: var(--gold);    background: #1a1500; }
+.aud-prac   { border-color: var(--accent2); background: #2d0d0d; }
+.aud-sci    { border-color: var(--accent3); background: #0d2d0d; }
+
+.audience-block strong { display: block; color: var(--heading); font-size: 11.5px; margin-bottom: 2px; }
+.audience-block p { color: var(--muted); font-size: 10.5px; margin: 0; line-height: 1.4; }
+
+.references-mini {
+  margin-top: auto;
+  font-size: 9.5px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+}
+
+.references-mini p { margin: 1px 0; }
+
+/* ── KaTeX overrides ──────────────────────────────────────── */
+.katex { font-size: 1em !important; }
+.katex-display { margin: 0 !important; }

@@ -1,0 +1,27 @@
+# macOS / editor noise
+.DS_Store
+
+# LaTeX / Typst build output
+out/
+main_2.pdf
+
+# Poster v2 frontend build artifacts
+poster_v2/node_modules/
+poster_v2/dist/
+poster_v2/.vite/
+poster_v2/tsconfig.tsbuildinfo
+
+# Manim local environment and generated media
+poster_v2/manim/.venv/
+poster_v2/manim/__pycache__/
+poster_v2/manim/media/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Common local tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
